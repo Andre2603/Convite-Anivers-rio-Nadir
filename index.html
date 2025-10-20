@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aniversário de Nadir 🎉</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400;500&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #f3f0e7 0%, #e8e1cf 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #2f3a2f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background-color: #ffffffcc;
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      max-width: 380px;
+      width: 90%;
+      padding: 25px;
+      text-align: center;
+      border: 2px solid #d4af37;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      color: #2e5f44;
+      font-size: 1.8em;
+      margin: 0 0 10px 0;
+    }
+
+    h2 {
+      font-size: 1.2em;
+      color: #8b7c5f;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .divider {
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #d4af37, transparent);
+      margin: 20px auto;
+    }
+
+    .info p {
+      margin: 5px 0;
+      font-size: 0.95em;
+      color: #3d3b35;
+    }
+
+    form {
+      margin-top: 20px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #c0b283;
+      border-radius: 10px;
+      font-size: 1em;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #2e5f44;
+      box-shadow: 0 0 5px #2e5f44;
+    }
+
+    button {
+      width: 90%;
+      background-color: #2e5f44;
+      color: white;
+      font-size: 1em;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #3f815b;
+      transform: scale(1.03);
+    }
+
+    .success {
+      margin-top: 15px;
+      color: #2e5f44;
+      font-weight: 600;
+    }
+
+    .footer {
+      font-size: 0.8em;
+      margin-top: 25px;
+      color: #7b7366;
+    }
+
+    @media (max-width: 400px) {
+      h1 { font-size: 1.6em; }
+      h2 { font-size: 1em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Aniversário da Nadir 🎂</h1>
+    <h2>Você é nosso convidado especial!</h2>
+
+    <div class="divider"></div>
+
+    <div class="info">
+      <p><strong>📅 Data:</strong> 10 de janeiro de 2026</p>
+      <p><strong>🕒 Horário:</strong> a partir das 12h</p>
+      <p><strong>📍 Local:</strong> R. Saladino de Araújo Leite, 451<br>Vila Olinda, Piedade - SP</p> (Clube de Campo Olinda)
+    </div>
+
+    <div class="divider"></div>
+
+    <form id="rsvpForm">
+      <input type="text" id="nome" placeholder="Seu nome completo" required />
+      <input type="number" id="quantidade" placeholder="Número de pessoas" min="1" required />
+      <button type="submit">Confirmar presença</button>
+      <p id="status" class="success"></p>
+    </form>
+
+    <p class="footer">Com carinho, esperamos por você 💛</p>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxzusR6yen3QweM8eQcSQ8nkClBEoH9TgRXlXL1ddRiq7n3frb00BNQFPv5eOGuRzhM/exec";
+
+    document.getElementById("rsvpForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const quantidade = document.getElementById("quantidade").value;
+
+      if (!nome || !quantidade) {
+        alert("Por favor, preencha todos os campos!");
+        return;
+      }
+
+      document.getElementById("status").innerText = "Enviando confirmação...";
+
+      try {
+        await fetch(scriptURL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nome, quantidade })
+        });
+        document.getElementById("status").innerText = "🎉 Presença confirmada com sucesso!";
+        document.getElementById("rsvpForm").reset();
+      } catch (error) {
+        document.getElementById("status").innerText = "❌ Erro ao enviar. Tente novamente.";
+      }
+    });
+  </script>
+</body>
+</html>
